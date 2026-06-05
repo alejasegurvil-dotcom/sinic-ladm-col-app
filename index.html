@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SINIC LADM_COL V1.0 - CRUD Catastral</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Modelo de Aplicación LADM_COL SINIC V1.0</p>
+      <h1>Gestor Web de Datos Catastrales</h1>
+      <p class="subtitle">FrontEnd + BackEnd + PostgreSQL/PostGIS para un caso académico simplificado.</p>
+    </div>
+    <div class="status-card">
+      <span id="apiStatus" class="status-dot"></span>
+      <strong>Estado API</strong>
+      <small id="apiStatusText">Verificando conexión...</small>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h2>Sección SINIC</h2>
+      <button class="tab active" data-entity="predios">Unidad Administrativa</button>
+      <button class="tab" data-entity="terrenos">Unidad Espacial</button>
+      <button class="tab" data-entity="interesados">Interesados</button>
+      <button class="tab" data-entity="topografia">Topografía y Representación</button>
+      <button class="tab" data-entity="cartografia">Cartografía Catastral</button>
+
+      <section class="note">
+        <strong>Nota</strong>
+        <p>Las geometrías se ingresan en WKT usando SRID 9377. Ejemplo: <code>POINT(4870000 2060000)</code>.</p>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">CRUD activo</p>
+          <h2 id="entityTitle">Unidad Administrativa - SINIC_Predio</h2>
+        </div>
+        <button id="refreshBtn" class="secondary">Actualizar tabla</button>
+      </div>
+
+      <div id="message" class="message hidden"></div>
+
+      <section class="card">
+        <h3 id="formTitle">Crear registro</h3>
+        <form id="crudForm" class="form-grid"></form>
+        <div class="form-actions">
+          <button id="saveBtn" type="submit" form="crudForm">Guardar</button>
+          <button id="cancelEditBtn" class="secondary hidden" type="button">Cancelar edición</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="table-header">
+          <h3>Registros</h3>
+          <input id="searchInput" type="search" placeholder="Filtrar en la tabla..." />
+        </div>
+        <div class="table-wrap">
+          <table id="recordsTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto académico. Estructura simplificada basada en clases SINIC como SINIC_Predio, CR_Terreno, CR_Interesado, CR_PuntoLindero y CC_*.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
