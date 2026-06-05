@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: sinic_postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sinic_ladm
+      POSTGRES_USER: sinic_user
+      POSTGRES_PASSWORD: sinic_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - sinic_pgdata:/var/lib/postgresql/data
+      - ./database/sinic_backup.sql:/docker-entrypoint-initdb.d/01_sinic_backup.sql:ro
+
+  app:
+    build: .
+    container_name: sinic_app
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgres://sinic_user:sinic_pass@db:5432/sinic_ladm
+      PORT: 3000
+      SRID: 9377
+    ports:
+      - "3000:3000"
+
+volumes:
+  sinic_pgdata:

@@ -1,0 +1,28 @@
+{
+  "name": "sinic-ladm-col-app",
+  "version": "1.0.0",
+  "description": "Aplicación web académica con CRUD para gestionar información catastral conforme al Modelo de Aplicación LADM_COL SINIC V1.0.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "SINIC",
+    "LADM_COL",
+    "PostGIS",
+    "Catastro",
+    "CRUD"
+  ],
+  "author": "Proyecto académico Ingeniería Catastral y Geodesia",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
